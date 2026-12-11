@@ -14,5 +14,5 @@ Run `python validation/run_all.py` when a change could move a validation number.
 tolerance to make a benchmark pass: fix the engine, or explain the benchmark's limit in
 `docs/VALIDATION.md` next to the unchanged number.
 
-The desktop interface is tested in its own Tauri window, with `desktop/scripts/qa.py`, and not in a
+The desktop interface is tested in its own window, with `desktop/scripts/qa.py`, and not in a
 browser: the webview it ships in behaves differently.

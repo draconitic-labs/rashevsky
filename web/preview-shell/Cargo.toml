@@ -9,7 +9,8 @@ description = "Shows the Labs demo in the real WebKitGTK webview, for testing"
 [workspace]
 
 [build-dependencies]
-tauri-build = { version = "2", features = [] }
+wisp-webview = { git = "https://github.com/draconitic-labs/wisp-webview" }
 
 [dependencies]
-tauri = { version = "2", features = [] }
+wisp = { git = "https://github.com/draconitic-labs/wisp" }
+wisp-webview = { git = "https://github.com/draconitic-labs/wisp-webview" }

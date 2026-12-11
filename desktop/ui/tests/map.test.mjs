@@ -85,34 +85,30 @@ function automaticLayout(model) {
   return { world: [1200, 800], nodes, regions: [], reactions, source: 'force-directed' };
 }
 globalThis.window = {
-  __TAURI__: {
-    core: {
-      invoke: async (command, args) => {
-        calls.push({ command, args });
-        if (command === 'layout') {
-          const model = open;
-          if (model === gatedModel) await layoutGate;
-          if (layoutFailure) throw layoutFailure;
-          return args.curated ? bundled : automaticLayout(model);
-        }
-        if (command === 'solve') {
-          if (open === models.unsolvable) throw new Error('the model has no objective');
-          const shift = 100 * args.request.reactions.length;
-          return { status: open.status ?? 'Optimal', growth: 0.5, fluxes: open.reactions.map((_, i) => shift + i + 1), disabled: [], milliseconds: 1, total_flux: 1 };
-        }
-        if (command === 'bundled_terms') return [];
-        if (command === 'open_file') return models.a;
-        if (command === 'download_model') return `/data/${args.name}.xml`;
-        if (command === 'reaction_range') return [0, 1];
-        return null;
-      },
-    },
-    dialog: {
-      open: async () => '/models/picked.xml',
-      save: async () => {
+  wisp: {
+    invoke: async (command, args) => {
+      calls.push({ command, args });
+      if (command === 'layout') {
+        const model = open;
+        if (model === gatedModel) await layoutGate;
+        if (layoutFailure) throw layoutFailure;
+        return args.curated ? bundled : automaticLayout(model);
+      }
+      if (command === 'solve') {
+        if (open === models.unsolvable) throw new Error('the model has no objective');
+        const shift = 100 * args.request.reactions.length;
+        return { status: open.status ?? 'Optimal', growth: 0.5, fluxes: open.reactions.map((_, i) => shift + i + 1), disabled: [], milliseconds: 1, total_flux: 1 };
+      }
+      if (command === 'bundled_terms') return [];
+      if (command === 'open_file') return models.a;
+      if (command === 'download_model') return `/data/${args.name}.xml`;
+      if (command === 'reaction_range') return [0, 1];
+      if (command === 'pick_file') return '/models/picked.xml';
+      if (command === 'pick_save') {
         saveAsked = true;
         return '/out/map.json';
-      },
+      }
+      return null;
     },
   },
   matchMedia: () => ({ matches: true }),

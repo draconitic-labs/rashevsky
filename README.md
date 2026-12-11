@@ -46,10 +46,11 @@ Each row is a named published result or another tool on the same input, with the
 
 Linux packages (rpm and deb), the command-line binary and Python wheels are on the [releases page](https://github.com/draconitic-labs/rashevsky/releases/latest).
 
-To build the desktop application from source, on Linux with WebKitGTK 4.1:
+To build the desktop application from source, on Linux. It opens WebKitGTK 4.1 when its window opens,
+so that has to be installed, but building needs none of its development files:
 
 ```
-sudo dnf install webkit2gtk4.1-devel gtk3-devel cmake clang-libs   # or the equivalents for your system
+sudo dnf install webkit2gtk4.1 cmake clang-libs   # or the equivalents for your system
 desktop/scripts/install.sh
 ```
 
@@ -144,7 +145,7 @@ Keys: `1` to `8` change workspace, `/` finds a reaction, `k` deletes the selecte
 | `crates/rashevsky-cli` | The `rashevsky` command |
 | `crates/rashevsky-py` | Python bindings |
 | `crates/rashevsky-wasm`, `web/` | The WebAssembly demo |
-| `desktop/` | The Tauri workbench |
+| `desktop/` | The desktop workbench, a [wisp](https://github.com/draconitic-labs/wisp) window around WebKitGTK |
 | `models/` | Bundled models |
 | `licenses/`, `THIRD-PARTY-NOTICES.md` | License texts of what is linked into a release |
 | `validation/` | Scripts that compare the engine with its references, and their results |
