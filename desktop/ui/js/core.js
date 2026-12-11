@@ -31,18 +31,17 @@ export function icon(path) {
   return svg;
 }
 
-const tauri = window.__TAURI__;
-
 export function invoke(command, args = {}) {
-  return tauri.core.invoke(command, args);
+  return window.wisp.invoke(command, args);
 }
 
+// The system's file dialogs. Each gives the chosen path, or null when cancelled.
 export async function pickFile(title, extensions = ['xml', 'sbml', 'gz']) {
-  return tauri.dialog.open({ title, multiple: false, filters: [{ name: 'SBML model', extensions }] });
+  return invoke('pick_file', { title, filter: 'SBML model', extensions });
 }
 
 export async function pickSave(title, defaultPath, extensions) {
-  return tauri.dialog.save({ title, defaultPath, filters: [{ name: 'File', extensions }] });
+  return invoke('pick_save', { title, name: defaultPath, filter: 'File', extensions });
 }
 
 // Application state, with listeners by topic.
