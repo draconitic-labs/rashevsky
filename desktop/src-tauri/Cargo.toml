@@ -7,7 +7,7 @@ authors = ["Draconitic Labs"]
 description = "Desktop workbench of the Rashevsky metabolic modelling engine"
 publish = false
 
-# Its own workspace, so that a root `cargo test` does not need WebKit.
+# Its own workspace, so that a root `cargo test` builds only the engine.
 [workspace]
 
 [[bin]]
@@ -15,7 +15,7 @@ name = "rashevsky-desktop"
 path = "src/main.rs"
 
 [build-dependencies]
-tauri-build = { version = "2", features = [] }
+wisp-webview = { git = "https://github.com/draconitic-labs/wisp-webview" }
 
 [dependencies]
 rashevsky = { path = "../../crates/rashevsky" }
@@ -24,9 +24,9 @@ rayon = "1"
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["float_roundtrip"] }
 sha2 = "0.10"
-tauri = { version = "2", features = [] }
-tauri-plugin-dialog = "2"
 ureq = "3"
+wisp = { git = "https://github.com/draconitic-labs/wisp" }
+wisp-webview = { git = "https://github.com/draconitic-labs/wisp-webview" }
 
 [profile.release]
 opt-level = 3

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Drives the real Tauri window on a private X display with real keyboard and pointer input.
+"""Drives the real window on a private X display with real keyboard and pointer input.
 
 Everything runs on its own Xvfb display with no session bus, so the desktop is not touched. The application
 writes frame rates to its log when RASHEVSKY_QA is set.
