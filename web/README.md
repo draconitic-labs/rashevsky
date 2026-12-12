@@ -1,20 +1,29 @@
-# Labs demo
+# Rashevsky browser demo
 
-iCH360 flux balance in the browser, on the pure Rust simplex. The full engine is the product.
+The [live demo](https://draconitic-labs.github.io/rashevsky/) displays the bundled iCH360 map. A Rust solver compiled to WebAssembly runs in the page. The [main README](../README.md) covers the full engine and its numerical limits.
 
-Build with `./build.sh`, which needs the `wasm32-unknown-unknown` target and `wasm-bindgen-cli` at the
-version pinned in `crates/rashevsky-wasm/Cargo.toml`. Serve `web/dist` as static files, with a content
-security policy that allows `script-src 'self' 'wasm-unsafe-eval'`.
+## Build the static files
 
-Test in the webview it targets, not a browser:
+Run the commands below from the repository root. Install the `wasm32-unknown-unknown` Rust target and match `wasm-bindgen-cli` to the exact `wasm-bindgen` version in [the WebAssembly manifest](../crates/rashevsky-wasm/Cargo.toml).
 
-```
-(cd web/preview-shell && cargo build --release)
+```sh
+./web/build.sh
 ```
 
-then run `rashevsky-web-preview` from the target folder, or drive it with `desktop/scripts/drive.py`.
+Serve `web/dist/` as static files. The site's Content Security Policy must allow `script-src 'self' 'wasm-unsafe-eval'` so the page can load the WebAssembly module.
 
-The demo bundles iCH360. Its notice has to travel with the model: `build.sh` copies it to
-`dist/NOTICE-iCH360.txt` and the licenses of linked software to `dist/THIRD-PARTY-NOTICES.txt`, and the
-page links to both. Keep them when installing. Before putting the demo on a commercial site, read the
-question about the model in `docs/DATA.md`.
+## Check the embedded view
+
+Build the static files first. The preview shell embeds `web/dist/` at compile time, so rebuild the shell after each change.
+
+```sh
+(cd web/preview-shell && cargo build --release --locked)
+```
+
+Run `rashevsky-web-preview` from the release output directory to check the target webview. [The desktop driver](../desktop/scripts/drive.py) can also run the preview.
+
+## Keep the notices with the demo
+
+Deploy the whole output directory. The page links to `NOTICE-iCH360.txt` and `THIRD-PARTY-NOTICES.txt`, which the build copies alongside `LICENSE.txt`. Keep the font licence in `fonts/` as well.
+
+Before commercial use, read the [data notes on iCH360 and BiGG](../docs/DATA.md#ich360-and-bigg).
