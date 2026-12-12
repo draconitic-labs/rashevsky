@@ -92,9 +92,9 @@ Where a crate offers a choice of licenses, this project takes MIT if offered, an
 | rustls-pki-types | 1.15.1 | MIT OR Apache-2.0 |
 | rustls-webpki | 0.103.16 | ISC |
 | safe_arch | 0.7.4 | Zlib OR Apache-2.0 OR MIT |
-| serde | 1.0.229 | MIT OR Apache-2.0 |
-| serde_core | 1.0.229 | MIT OR Apache-2.0 |
-| serde_derive | 1.0.229 | MIT OR Apache-2.0 |
+| serde | 1.0.230 | MIT OR Apache-2.0 |
+| serde_core | 1.0.230 | MIT OR Apache-2.0 |
+| serde_derive | 1.0.230 | MIT OR Apache-2.0 |
 | serde_json | 1.0.157 | MIT OR Apache-2.0 |
 | sha2 | 0.10.9 | MIT OR Apache-2.0 |
 | simba | 0.9.1 | Apache-2.0 |
@@ -143,7 +143,7 @@ AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT
 OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 ````
 
-### adler2 2.0.1, glam 0.14.0, glam 0.15.2, glam 0.16.0, glam 0.17.3, glam 0.18.0, glam 0.19.0, glam 0.20.5, glam 0.21.3, glam 0.22.0, glam 0.23.0, glam 0.24.2, glam 0.25.0, glam 0.27.0, glam 0.28.0, glam 0.29.3, glam 0.30.10, glam 0.31.1, glam 0.32.1, itoa 1.0.18, once_cell 1.21.4, paste 1.0.15, proc-macro2 1.0.107, quote 1.0.47, serde 1.0.229, serde_core 1.0.229, serde_derive 1.0.229, serde_json 1.0.157, syn 3.0.9, thiserror 2.0.21, thiserror-impl 2.0.21, unicode-ident 1.0.27, utf8-zero 0.8.1, zmij 1.0.23
+### adler2 2.0.1, glam 0.14.0, glam 0.15.2, glam 0.16.0, glam 0.17.3, glam 0.18.0, glam 0.19.0, glam 0.20.5, glam 0.21.3, glam 0.22.0, glam 0.23.0, glam 0.24.2, glam 0.25.0, glam 0.27.0, glam 0.28.0, glam 0.29.3, glam 0.30.10, glam 0.31.1, glam 0.32.1, itoa 1.0.18, once_cell 1.21.4, paste 1.0.15, proc-macro2 1.0.107, quote 1.0.47, serde 1.0.230, serde_core 1.0.230, serde_derive 1.0.230, serde_json 1.0.157, syn 3.0.9, thiserror 2.0.21, thiserror-impl 2.0.21, unicode-ident 1.0.27, utf8-zero 0.8.1, zmij 1.0.23
 
 ````text
 Permission is hereby granted, free of charge, to any
