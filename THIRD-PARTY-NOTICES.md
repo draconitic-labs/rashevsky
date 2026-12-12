@@ -118,7 +118,7 @@ Where a crate offers a choice of licenses, this project takes MIT if offered, an
 | webpki-roots | 1.0.11 | CDLA-Permissive-2.0 |
 | wide | 0.7.33 | Zlib OR Apache-2.0 OR MIT |
 | wisp | 0.1.0 | MIT |
-| wisp-webview | 0.2.0 | MIT |
+| wisp-webview | 0.4.0 | MIT |
 | zerocopy | 0.8.63 | BSD-2-Clause OR Apache-2.0 OR MIT |
 | zeroize | 1.9.1 | Apache-2.0 OR MIT |
 | zlib-rs | 0.6.8 | Zlib |
@@ -3209,7 +3209,7 @@ of Data, including for example machine learning models and models'
 insights.
 ````
 
-### wisp 0.1.0, wisp-webview 0.2.0
+### wisp 0.1.0, wisp-webview 0.4.0
 
 ````text
 MIT License
