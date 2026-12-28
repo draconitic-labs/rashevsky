@@ -1,0 +1,18 @@
+# Rashevsky
+
+> An open-source engine for SBML models of metabolism, written in Rust. It handles constraint-based and kinetic models from the desktop, command line, Python or Rust. MIT license.
+
+- [Browser demo](https://draconitic-labs.github.io/rashevsky/): Flux balance analysis of E. coli on the iCH360 map, solved in the page. Select a reaction to delete it, change the glucose and oxygen uptake limits, and see growth and the fluxes change. It needs JavaScript and WebAssembly and has no API.
+- [Source and README](https://github.com/draconitic-labs/rashevsky): Supported methods, file formats and installation.
+- [Downloads](https://github.com/draconitic-labs/rashevsky/releases/latest): Desktop packages for Linux (RPM and DEB), the command-line binary and a Python wheel.
+
+## Documentation
+
+- [Data sources and their terms](https://github.com/draconitic-labs/rashevsky/blob/main/docs/DATA.md)
+- [Model and methods](https://github.com/draconitic-labs/rashevsky/blob/main/docs/MODEL.md)
+- [Validation](https://github.com/draconitic-labs/rashevsky/blob/main/docs/VALIDATION.md)
+
+## Terms
+
+- [iCH360 model notice](https://draconitic-labs.github.io/rashevsky/NOTICE-iCH360.txt)
+- [Third-party notices](https://draconitic-labs.github.io/rashevsky/THIRD-PARTY-NOTICES.txt)
