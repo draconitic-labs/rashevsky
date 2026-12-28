@@ -3,18 +3,57 @@ from __future__ import annotations
 
 import hashlib
 import importlib.util
+import io
 import json
 import pathlib
 import tempfile
 import unittest
+import urllib.error
 import zipfile
-from unittest.mock import patch
+from unittest.mock import call, patch
 
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SPEC = importlib.util.spec_from_file_location("fetch_data", ROOT / "scripts/fetch_data.py")
 fetch_data = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(fetch_data)
+
+
+class DownloadTests(unittest.TestCase):
+    url = "https://example.org/reference"
+
+    def error(self, code):
+        error = urllib.error.HTTPError(self.url, code, "test error", {}, None)
+        self.addCleanup(error.close)
+        return error
+
+    def test_recovers_from_temporarily_unavailable_host(self):
+        with (
+            patch("time.sleep") as sleep,
+            patch("urllib.request.urlopen", side_effect=[self.error(503), io.BytesIO(b"complete")]),
+        ):
+            self.assertEqual(fetch_data.download(self.url), b"complete")
+        sleep.assert_called_once_with(5)
+
+    def test_outage_still_fails_after_bounded_retries(self):
+        with (
+            patch("time.sleep") as sleep,
+            patch("urllib.request.urlopen", side_effect=[self.error(503) for _ in range(4)]),
+            self.assertRaises(urllib.error.HTTPError) as raised,
+        ):
+            fetch_data.download(self.url)
+        self.assertEqual(raised.exception.code, 503)
+        self.assertEqual(sleep.call_args_list, [call(5), call(30), call(120)])
+
+    def test_missing_file_is_not_retried(self):
+        with (
+            patch("time.sleep") as sleep,
+            patch("urllib.request.urlopen", side_effect=self.error(404)) as request,
+            self.assertRaises(urllib.error.HTTPError),
+        ):
+            fetch_data.download(self.url)
+        request.assert_called_once()
+        sleep.assert_not_called()
 
 
 class ReferenceDataTests(unittest.TestCase):
