@@ -14,6 +14,8 @@ import os
 import pathlib
 import shutil
 import sys
+import time
+import urllib.error
 import urllib.request
 import zipfile
 
@@ -27,6 +29,22 @@ def digest(path: pathlib.Path) -> str:
         for block in iter(lambda: handle.read(1 << 20), b""):
             h.update(block)
     return h.hexdigest()
+
+
+def download(url: str) -> bytes:
+    request = urllib.request.Request(url, headers={"User-Agent": "rashevsky-validation"})
+    delays = iter((5, 30, 120))
+    while True:
+        try:
+            with urllib.request.urlopen(request, timeout=600) as reply:
+                return reply.read()
+        except urllib.error.HTTPError as error:
+            delay = next(delays, None)
+            if error.code not in (502, 503, 504) or delay is None:
+                raise
+            error.close()
+            print(f"HTTP {error.code}, retrying in {delay}s", flush=True)
+            time.sleep(delay)
 
 
 def main() -> None:
@@ -46,9 +64,7 @@ def main() -> None:
                 shutil.copyfile(ROOT / item["bundled"], path)
             else:
                 print(f"downloading {item['file']}", flush=True)
-                request = urllib.request.Request(item["url"], headers={"User-Agent": "rashevsky-validation"})
-                with urllib.request.urlopen(request, timeout=600) as reply, open(path, "wb") as out:
-                    out.write(reply.read())
+                path.write_bytes(download(item["url"]))
         found = digest(path)
         if found != item["sha256"]:
             # A changed upstream file changes the results, so it must not pass silently.
