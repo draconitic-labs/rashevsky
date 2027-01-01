@@ -27,7 +27,7 @@ jobs:
         run: |
           cargo build --release --manifest-path desktop/src-tauri/Cargo.toml
           desktop/scripts/package.sh dist
-      - uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+      - uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3.1.1
         with:
           files: |
             rashevsky-cli-linux-x86_64.tar.gz
@@ -47,7 +47,7 @@ jobs:
           manylinux: "2_28"
           before-script-linux: |
             (yum install -y cmake clang clang-devel || (apt-get update && apt-get install -y cmake clang libclang-dev))
-      - uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+      - uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3.1.1
         with:
           files: dist/*
 
@@ -65,6 +65,6 @@ jobs:
           cargo install wasm-bindgen-cli --version "$version" --locked
           ./web/build.sh
           tar -czf rashevsky-labs-demo.tar.gz -C web/dist .
-      - uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+      - uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3.1.1
         with:
           files: rashevsky-labs-demo.tar.gz
